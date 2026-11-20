@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <MSBuildAllProjects>$(MSBuildAllProjects);$(MSBuildThisFileFullPath)</MSBuildAllProjects>
+    <HasSharedItems>true</HasSharedItems>
+    <SharedGUID>6c1b7f2e-3d52-4b5c-9c64-2f0e7a6b1d41</SharedGUID>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration">
+    <Import_RootNamespace>LiveTask.Core</Import_RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)Graph\GraphException.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Graph\GraphMapper.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Graph\GraphTodoClient.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Graph\ITokenProvider.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Graph\TaskPatch.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)JsonUtil.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Models\ChecklistItem.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Models\TodoList.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Models\TodoTask.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Storage\IFileStore.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Storage\StoreState.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Storage\TodoStore.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Sync\PendingOperation.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Sync\SyncService.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)TaskQueries.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Tiles\TileContentBuilder.cs" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,15 @@
+<!--
+    Runtime directives for the .NET Native toolchain (Release builds).
+    Newtonsoft.Json serializes the cached store with reflection, so the app's own types keep full metadata.
+-->
+<Directives xmlns="http://schemas.microsoft.com/netfx/2013/01/metadata">
+  <Application>
+    <Assembly Name="*Application*" Dynamic="Required All" />
+    <Assembly Name="Newtonsoft.Json" Dynamic="Required All" />
+    <Type Name="System.Collections.Generic.List{LiveTask.Core.Models.TodoList}" Dynamic="Required All" />
+    <Type Name="System.Collections.Generic.List{LiveTask.Core.Models.TodoTask}" Dynamic="Required All" />
+    <Type Name="System.Collections.Generic.List{LiveTask.Core.Models.ChecklistItem}" Dynamic="Required All" />
+    <Type Name="System.Collections.Generic.List{LiveTask.Core.Sync.PendingOperation}" Dynamic="Required All" />
+    <Type Name="System.Collections.Generic.Dictionary{System.String,System.String}" Dynamic="Required All" />
+  </Application>
+</Directives>

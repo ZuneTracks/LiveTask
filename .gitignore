@@ -1,0 +1,8 @@
+bin/
+obj/
+.vs/
+AppPackages/
+BundleArtifacts/
+*.user
+*.pfx
+project.lock.json
