@@ -1,0 +1,99 @@
+<Page
+    x:Class="LiveTask.Views.TaskDetailPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:LiveTask.ViewModels"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+    <Page.Resources>
+        <Style x:Key="SectionHeaderStyle" TargetType="TextBlock" BasedOn="{StaticResource BaseTextBlockStyle}">
+            <Setter Property="Margin" Value="0,20,0,6" />
+        </Style>
+    </Page.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Padding="12,12,12,24" MaxWidth="720" HorizontalAlignment="Stretch">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="40" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="48" />
+                    </Grid.ColumnDefinitions>
+                    <CheckBox x:Name="CompleteBox" MinWidth="0" Width="32" Padding="0" VerticalAlignment="Center" Click="OnCompleteClick"
+                              AutomationProperties.Name="Completed" />
+                    <TextBox x:Name="TitleBox" Grid.Column="1" FontSize="20" TextWrapping="Wrap" MaxLength="255" VerticalAlignment="Center"
+                             LostFocus="OnTitleLostFocus" KeyDown="OnTitleKeyDown" AutomationProperties.Name="Title" />
+                    <Button x:Name="StarButton" Grid.Column="2" Style="{StaticResource IconButtonStyle}" Click="OnStarClick"
+                            AutomationProperties.Name="Important" />
+                </Grid>
+                <TextBlock x:Name="ListNameText" Margin="40,4,0,0" Style="{StaticResource CaptionTextBlockStyle}"
+                           Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" />
+
+                <TextBlock Text="Steps" Style="{StaticResource SectionHeaderStyle}" />
+                <ItemsControl ItemsSource="{x:Bind Steps}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:StepViewModel">
+                            <Grid Margin="0,2">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="40" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="48" />
+                                </Grid.ColumnDefinitions>
+                                <CheckBox IsChecked="{x:Bind IsChecked, Mode=OneWay}" Tag="{x:Bind ItemId}" Click="OnStepCheckClick"
+                                          MinWidth="0" Width="32" Padding="0" VerticalAlignment="Center" AutomationProperties.Name="Step completed" />
+                                <TextBox Grid.Column="1" Text="{x:Bind DisplayName, Mode=OneWay}" Tag="{x:Bind ItemId}" TextWrapping="Wrap"
+                                         MaxLength="255" VerticalAlignment="Center" LostFocus="OnStepLostFocus" KeyDown="OnStepKeyDown" />
+                                <Button Grid.Column="2" Style="{StaticResource IconButtonStyle}" Content="&#xE711;" Tag="{x:Bind ItemId}"
+                                        Click="OnDeleteStepClick" AutomationProperties.Name="Delete step" />
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <Grid Margin="0,2">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="40" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="48" />
+                    </Grid.ColumnDefinitions>
+                    <FontIcon Glyph="&#xE710;" FontSize="14" HorizontalAlignment="Left" Margin="8,0,0,0" VerticalAlignment="Center" />
+                    <TextBox x:Name="AddStepBox" Grid.Column="1" PlaceholderText="Add step" MaxLength="255" KeyDown="OnAddStepKeyDown" />
+                </Grid>
+
+                <TextBlock Text="Due date" Style="{StaticResource SectionHeaderStyle}" />
+                <StackPanel Orientation="Horizontal">
+                    <CalendarDatePicker x:Name="DuePicker" PlaceholderText="Add due date" MinWidth="200" DateChanged="OnDueDateChanged" />
+                    <Button x:Name="ClearDueButton" Style="{StaticResource IconButtonStyle}" Height="32" Content="&#xE711;" Click="OnClearDueClick"
+                            AutomationProperties.Name="Remove due date" />
+                </StackPanel>
+
+                <TextBlock Text="Reminder" Style="{StaticResource SectionHeaderStyle}" />
+                <ToggleSwitch x:Name="ReminderSwitch" OffContent="Off" OnContent="Remind me" Toggled="OnReminderToggled" />
+                <StackPanel x:Name="ReminderPanel" Visibility="Collapsed">
+                    <DatePicker x:Name="ReminderDatePicker" Margin="0,4" DateChanged="OnReminderDateChanged" />
+                    <TimePicker x:Name="ReminderTimePicker" Margin="0,4" TimeChanged="OnReminderTimeChanged" />
+                </StackPanel>
+
+                <TextBlock x:Name="RepeatText" Margin="0,16,0,0" TextWrapping="Wrap" Visibility="Collapsed"
+                           Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}"
+                           Text="&#xE8EE;  This task repeats. Its schedule can be changed in Microsoft To Do." FontFamily="Segoe MDL2 Assets, Segoe UI" />
+
+                <TextBlock Text="Note" Style="{StaticResource SectionHeaderStyle}" />
+                <TextBox x:Name="NotesBox" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="96" PlaceholderText="Add a note"
+                         LostFocus="OnNotesLostFocus" />
+
+                <TextBlock x:Name="CreatedText" Margin="0,16,0,0" Style="{StaticResource CaptionTextBlockStyle}"
+                           Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" />
+            </StackPanel>
+        </ScrollViewer>
+
+        <CommandBar Grid.Row="1">
+            <AppBarButton Icon="Delete" Label="Delete task" Click="OnDeleteClick" />
+        </CommandBar>
+    </Grid>
+</Page>
