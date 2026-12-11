@@ -1,0 +1,22 @@
+<Page
+    x:Class="LiveTask.Views.SignInPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    RequestedTheme="Dark"
+    Background="{StaticResource LiveTaskBlueBrush}">
+
+    <Grid>
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="400" Padding="24">
+            <Viewbox Width="96" Height="96" HorizontalAlignment="Center">
+                <FontIcon Glyph="&#xE73E;" FontSize="64" />
+            </Viewbox>
+            <TextBlock Text="LiveTask" Style="{StaticResource HeaderTextBlockStyle}" HorizontalAlignment="Center" Margin="0,16,0,0" />
+            <TextBlock TextWrapping="Wrap" TextAlignment="Center" Margin="0,12,0,0"
+                       Text="Your Microsoft To Do lists, on your phone and PC. Works offline and syncs when you're connected." />
+            <Button x:Name="SignInButton" Content="Sign in with Microsoft" HorizontalAlignment="Center" Margin="0,32,0,0"
+                    MinWidth="220" Click="OnSignInClick" />
+            <ProgressRing x:Name="Progress" Width="32" Height="32" Margin="0,16,0,0" />
+            <TextBlock x:Name="ErrorText" TextWrapping="Wrap" TextAlignment="Center" Margin="0,8,0,0" Visibility="Collapsed" />
+        </StackPanel>
+    </Grid>
+</Page>
